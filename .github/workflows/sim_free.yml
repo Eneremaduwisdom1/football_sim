@@ -24,14 +24,17 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Rebuild features & simulate next 7 days
+        env:
+          PYTHONPATH: .
         run: |
           START_DATE=$(date -u +%F)
           END_DATE=$(date -u -d "+7 days" +%F)
-          python football_sim/2_features.py
-          python football_sim/4_simulate.py --mode remaining_season --start-date "$START_DATE" --end-date "$END_DATE"
+          python 2_features.py
+          python 4_simulate.py --mode remaining_season --start-date "$START_DATE" --end-date "$END_DATE"
 
       - name: Notify Telegram
         env:
+          PYTHONPATH: .
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scripts/notify_telegram.py
