@@ -1,0 +1,90 @@
+{
+  "model_version": "lgb_poisson_20261231_221327",
+  "trained_at_utc": "2026-12-31T22:13:34.226667+00:00",
+  "rolling_seasons": [
+    "2223",
+    "2324",
+    "2425",
+    "2526"
+  ],
+  "train_rows": 5604,
+  "val_rows": 1401,
+  "val_date_range": [
+    "2025-10-18",
+    "2026-05-24"
+  ],
+  "feature_cols": [
+    "home_rest_days",
+    "away_rest_days",
+    "home_matches_played",
+    "away_matches_played",
+    "home_gf_ewm5",
+    "home_ga_ewm5",
+    "away_gf_ewm5",
+    "away_ga_ewm5",
+    "home_sot_for_ewm5",
+    "home_sot_ag_ewm5",
+    "away_sot_for_ewm5",
+    "away_sot_ag_ewm5",
+    "home_hc_ewm5",
+    "home_ac_ewm5",
+    "away_hc_ewm5",
+    "away_ac_ewm5",
+    "home_gf_roll5",
+    "home_ga_roll5",
+    "away_gf_roll5",
+    "away_ga_roll5",
+    "home_gf_roll10",
+    "home_ga_roll10",
+    "away_gf_roll10",
+    "away_ga_roll10",
+    "home_sot_for_roll5",
+    "home_sot_ag_roll5",
+    "away_sot_for_roll5",
+    "away_sot_ag_roll5",
+    "home_hc_roll5",
+    "home_ac_roll5",
+    "away_hc_roll5",
+    "away_ac_roll5",
+    "home_hc_roll10",
+    "home_ac_roll10",
+    "away_hc_roll10",
+    "away_ac_roll10",
+    "home_venue_gf_ewm5",
+    "home_venue_ga_ewm5",
+    "away_venue_gf_ewm5",
+    "away_venue_ga_ewm5",
+    "home_venue_hc_ewm5",
+    "away_venue_ac_ewm5"
+  ],
+  "targets": {
+    "home_goals": "fthg",
+    "away_goals": "ftag",
+    "home_corners": "hc",
+    "away_corners": "ac"
+  },
+  "metrics": {
+    "home_goals": {
+      "val_mae": 0.9745,
+      "val_poisson_deviance": 1.1192
+    },
+    "away_goals": {
+      "val_mae": 0.8631,
+      "val_poisson_deviance": 1.1083
+    },
+    "home_corners": {
+      "val_mae": 2.1855,
+      "val_poisson_deviance": 1.4867
+    },
+    "away_corners": {
+      "val_mae": 1.9554,
+      "val_poisson_deviance": 1.4725
+    }
+  },
+  "artifacts": {
+    "home_goals": "models\\home_goals.joblib",
+    "away_goals": "models\\away_goals.joblib",
+    "home_corners": "models\\home_corners.joblib",
+    "away_corners": "models\\away_corners.joblib"
+  }
+}

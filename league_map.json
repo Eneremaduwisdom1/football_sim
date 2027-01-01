@@ -1,0 +1,18 @@
+{
+  "ENG_1_premier-league": {"code": "E0", "name": "Premier League"},
+  "ESP_1_la-liga": {"code": "SP1", "name": "La Liga"},
+  "GER_1_bundesliga": {"code": "D1", "name": "Bundesliga"},
+  "ITA_1_serie-a": {"code": "I1", "name": "Serie A"},
+  "FRA_1_ligue-1": {"code": "F1", "name": "Ligue 1"},
+  "ENG_2_championship": {"code": "E1", "name": "EFL Championship"},
+  "NED_1_eredivisie": {"code": "N1", "name": "Eredivisie"},
+  "POR_1_primeira-liga": {"code": "P1", "name": "Primeira Liga"},
+  "BEL_1_pro-league": {"code": "B1", "name": "Belgian Pro League"},
+  "TUR_1_super-lig": {"code": "T1", "name": "Süper Lig"},
+  "SCO_1_premiership": {"code": "SC0", "name": "Scottish Premiership"},
+  "UEFA_1_champions-league": {"code": "UCL", "name": "UEFA Champions League"},
+  "UEFA_1_europa-league": {"code": "UEL", "name": "UEFA Europa League"},
+  "UEFA_1_conference-league": {"code": "UECL", "name": "UEFA Conference League"},
+  "USA_1_mls": {"code": "MLS", "name": "Major League Soccer"},
+  "SAU_1_pro-league": {"code": "SAU", "name": "Saudi Pro League"}
+}
