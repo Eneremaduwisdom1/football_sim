@@ -23,14 +23,27 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Rebuild features & simulate next 7 days
+      - name: Bootstrap DB, rebuild features & simulate next 7 days
         env:
           PYTHONPATH: .
         run: |
           START_DATE=$(date -u +%F)
           END_DATE=$(date -u -d "+7 days" +%F)
-          python 2_features.py
-          python 4_simulate.py --mode remaining_season --start-date "$START_DATE" --end-date "$END_DATE"
+          if [ -f football_sim/1_ingest.py ]; then
+            DIR="football_sim"
+          elif [ -f 1_ingest.py ]; then
+            DIR="."
+          else
+            echo "1_ingest.py not found"
+            exit 1
+          fi
+
+          python "$DIR/1_ingest.py"
+          if [ -f "$DIR/load_fixtures.py" ]; then
+            python "$DIR/load_fixtures.py"
+          fi
+          python "$DIR/2_features.py"
+          python "$DIR/4_simulate.py" --mode remaining_season --start-date "$START_DATE" --end-date "$END_DATE"
 
       - name: Notify Telegram
         env:
