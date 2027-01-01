@@ -82,9 +82,9 @@
     }
   },
   "artifacts": {
-    "home_goals": "models\\home_goals.joblib",
-    "away_goals": "models\\away_goals.joblib",
-    "home_corners": "models\\home_corners.joblib",
-    "away_corners": "models\\away_corners.joblib"
+    "home_goals": "models/home_goals.joblib",
+    "away_goals": "models/away_goals.joblib",
+    "home_corners": "models/home_corners.joblib",
+    "away_corners": "models/away_corners.joblib"
   }
 }
