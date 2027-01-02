@@ -1,5 +1,6 @@
 ﻿import glob
 import os
+import urllib.error
 import urllib.parse
 import urllib.request
 import pandas as pd
@@ -39,11 +40,17 @@ else:
         lines.append(f"{r['match_date'][5:]} {r['league_code']} {r['home_team']} v {r['away_team']} ({ph}/{pd_}/{pa})")
     msg = "\n".join(lines)[:3900]
 
-token = os.environ.get("TELEGRAM_BOT_TOKEN")
-chat_id = os.environ.get("TELEGRAM_CHAT_ID")
+token = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip()
+chat_id = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
 if token and chat_id:
     url = f"https://api.telegram.org/bot{token}/sendMessage"
     payload = urllib.parse.urlencode({"chat_id": chat_id, "text": msg}).encode()
-    urllib.request.urlopen(url, data=payload, timeout=15)
+    req = urllib.request.Request(url, data=payload, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            resp.read()
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", errors="replace")
+        raise SystemExit(f"Telegram HTTP {e.code}: {body}") from e
 else:
     print(msg)
